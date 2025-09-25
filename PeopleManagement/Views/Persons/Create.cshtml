@@ -1,0 +1,132 @@
+﻿@using PeopleManagement.Models.ViewModels
+@* @model PersonAddRequest *@
+@model CreatePersonViewModel
+
+@{
+    ViewBag.Title = "Create Person";
+}
+
+<a asp-controller="Persons" asp-action="Index" class="link-hover">Back to Persons List</a>
+<h2>Create Person</h2>
+
+<div class="center-box">
+    <form asp-controller="Persons" asp-action="Create" method="post" enctype="multipart/form-data">
+
+
+        @*FirstName*@
+        <div class="form-field flex">
+            <div class="w-25">
+                <label asp-for="FirstName" class="form-label pt">First Name</label>
+            </div>
+            <div class="flex-1">
+                <input asp-for="FirstName" class="form-input" />
+                <span asp-validation-for="FirstName" class="text-red"></span>
+            </div>
+        </div>
+        @*LastName*@
+        <div class="form-field flex">
+            <div class="w-25">
+                <label asp-for="LastName" class="form-label pt">Last Name</label>
+            </div>
+            <div class="flex-1">
+                <input asp-for="LastName" class="form-input" />
+                <span asp-validation-for="LastName" class="text-red"></span>
+            </div>
+        </div>
+
+
+        @*Email*@
+        <div class="form-field flex">
+            <div class="w-25">
+                <label asp-for="Email" class="form-label pt">Email</label>
+            </div>
+            <div class="flex-1">
+                <input asp-for="Email" class="form-input" />
+                <span asp-validation-for="Email" class="text-red"></span>
+            </div>
+        </div>
+
+        @*DateOfBirth*@
+        <div class="form-field flex">
+            <div class="w-25">
+                <label asp-for="DateOfBirth" class="form-label pt">Date of Birth</label>
+            </div>
+            <div class="flex-1">
+                <input asp-for="DateOfBirth" class="form-input" />
+                <span asp-validation-for="DateOfBirth" class="text-red"></span>
+            </div>
+        </div>
+
+
+
+
+        @*PhoneNumber*@
+        <div class="form-field flex">
+            <div class="w-25">
+                <label asp-for="PhoneNumber" class="form-label pt">Phone Number</label>
+            </div>
+            <div class="flex-1">
+                <input type="number" asp-for="PhoneNumber" class="form-input"></input>
+                <span asp-validation-for="PhoneNumber" class="text-red"></span>
+            </div>
+        </div>
+
+        @*Job*@
+        <div class="form-field flex">
+            <div class="w-25">
+                <label asp-for="Job" class="form-label pt">Job Name</label>
+            </div>
+            <div class="flex-1">
+                <input asp-for="Job" class="form-input" />
+                <span asp-validation-for="Job" class="text-red"></span>
+            </div>
+        </div>
+        @*Avatar*@
+        <div class="form-group mb-3">
+            <label class="form-label fw-bold">Upload Avatar (Optional)</label>
+
+            <div class="avatar-upload">
+                <div class="avatar-preview">
+                    <img id="avatarPreview" src="/Avatars/Default.png" alt="َAvatar Preview" />
+                </div>
+
+                <label class="btn btn-primary mt-2" for="AvatarInput">Choose image</label>
+                <input asp-for="Avatar" type="file" id="AvatarInput" name="AvatarFile" accept="image/*" class="d-none" />
+            </div>
+        </div>
+
+        @*Submit*@
+        <div class="form-field flex">
+            <div class="w-25">
+            </div>
+            <div class="flex-1">
+                <button class="button button-green-back">Create</button>
+
+                @* <div asp-validation-summary="All" class="text-red"></div>
+
+                @if (ViewBag.Errors != null)
+                {
+                    <div class="text-red ml">
+                        <ul>
+                            @foreach (string error in ViewBag.Errors)
+                            {
+                                <li class="ml">@error</li>
+                            }
+                        </ul>
+                    </div>
+                } *@
+            </div>
+        </div>
+
+    </form>
+</div>
+
+
+@section scripts
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" asp-fallback-test="window.jQuery" asp-fallback-src="~/jquery.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.4/jquery.validate.min.js" asp-fallback-test="window.jQuery.validator" asp-fallback-src="~/jquery.validate.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js" asp-fallback-test="window.jQuery.validator.unobstrusive" asp-fallback-src="~/jquery.validate.unobtrusive.min.js"></script>
+}
